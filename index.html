@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sova Wealth — From $0 to $1,000,000 at 25</title>
+  <meta name="description" content="Documenting the Journey from $0 to $1,000,000 at 25. Real numbers, debt payoff math, portfolio allocation, and lessons in public by @Shufflence / @SovaWealth." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #07080B;
+      --bg-surface: #0E1117;
+      --bg-surface-elevated: #141821;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.18);
+      --text-primary: #F4F5F7;
+      --text-secondary: #9CA3AF;
+      --text-muted: #6B7280;
+      --accent-coral: #FF3B4E;
+      --accent-coral-dim: rgba(255, 59, 78, 0.14);
+      --accent-green: #10B981;
+      --accent-green-dim: rgba(16, 185, 129, 0.14);
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --container-max: 1180px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 59, 78, 0.09), transparent),
+        radial-gradient(ellipse 60% 40% at 85% 10%, rgba(16, 185, 129, 0.05), transparent);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 8, 11, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-link {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-cta {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-surface-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.825rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      border-color: var(--accent-coral);
+      background: var(--accent-coral-dim);
+    }
+
+    .mobile-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 24px 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-base);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      padding: 10px 0;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    /* Sections */
+    section {
+      padding: 88px 0;
+    }
+
+    .section-header {
+      margin-bottom: 40px;
+      max-width: 680px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-coral);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-coral);
+      box-shadow: 0 0 10px var(--accent-coral);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.45rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 12px;
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 88px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .live-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-green);
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 5vw, 3.85rem);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.07;
+      margin-bottom: 20px;
+    }
+
+    .hero-title .highlight {
+      background: linear-gradient(95deg, #FFFFFF 20%, #FF3B4E 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-copy {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: var(--accent-coral);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.925rem;
+      transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+      box-shadow: 0 8px 24px rgba(255, 59, 78, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: #FF4F60;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(255, 59, 78, 0.35);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-weight: 600;
+      font-size: 0.925rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-hover);
+      background: var(--bg-surface-elevated);
+    }
+
+    /* Live Tracker Card */
+    .tracker-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tracker-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 59, 78, 0.6), rgba(16, 185, 129, 0.6), transparent);
+    }
+
+    .tracker-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .tracker-label {
+      font-size: 0.78rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+    }
+
+    .tracker-value {
+      font-family: var(--font-mono);
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .tracker-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-green-dim);
+      color: var(--accent-green);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .progress-wrapper {
+      margin-bottom: 24px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .progress-track {
+      height: 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-coral), var(--accent-green));
+      transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+    }
+
+    .milestones {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .milestone {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 4px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .milestone.reached {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: rgba(16, 185, 129, 0.08);
+      color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    .milestone.next {
+      border-color: rgba(255, 59, 78, 0.45);
+      color: var(--text-primary);
+    }
+
+    .tracker-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .mini-stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-stat-val {
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Calculator */
+    .calc-section {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .slider-group {
+      margin-bottom: 26px;
+    }
+
+    .slider-group:last-of-type {
+      margin-bottom: 20px;
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .slider-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .slider-val {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-coral);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 12px rgba(255, 59, 78, 0.6);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent-coral);
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 12px rgba(255, 59, 78, 0.6);
+      cursor: pointer;
+    }
+
+    .slider-bounds {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .calc-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 24px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .kpi-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .kpi-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-num {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+    }
+
+    .kpi-num.coral { color: var(--accent-coral); }
+    .kpi-num.green { color: var(--accent-green); }
+
+    .kpi-sub {
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .chart-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      color: var(--text-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .svg-chart-wrap {
+      width: 100%;
+      flex: 1;
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+    }
+
+    #projectionChart {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .chart-footer-note {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    /* Portfolio & Journal */
+    .portfolio-section {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .alloc-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 52px;
+    }
+
+    .alloc-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .alloc-card:hover {
+      border-color: var(--border-hover);
+      transform: translateY(-2px);
+    }
+
+    .alloc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .alloc-tag {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+    }
+
+    .alloc-pct {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .alloc-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .alloc-desc {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .alloc-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .alloc-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent-green);
+    }
+
+    .blossom-card {
+      border-color: rgba(255, 59, 78, 0.25);
+      background: linear-gradient(180deg, rgba(255, 59, 78, 0.05), var(--bg-surface));
+    }
+
+    .blossom-feed {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .blossom-item {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .blossom-ticker {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .blossom-action {
+      color: var(--accent-green);
+    }
+
+    /* Journal */
+    .journal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .journal-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      transition: all 0.18s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-coral-dim);
+      border-color: var(--accent-coral);
+      color: var(--text-primary);
+    }
+
+    .journal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .entry-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .entry-card:hover {
+      border-color: var(--border-hover);
+    }
+
+    .entry-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
+    }
+
+    .entry-badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .badge-win {
+      background: var(--accent-green-dim);
+      color: var(--accent-green);
+    }
+
+    .badge-lesson {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-primary);
+    }
+
+    .badge-setback {
+      background: var(--accent-coral-dim);
+      color: var(--accent-coral);
+    }
+
+    .entry-date {
+      color: var(--text-muted);
+    }
+
+    .entry-title {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .entry-body {
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .entry-impact {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Updates / Newsletter */
+    .updates-card {
+      background: linear-gradient(135deg, rgba(255, 59, 78, 0.08), rgba(14, 17, 23, 0.95) 55%, rgba(16, 185, 129, 0.06));
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 44px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .newsletter-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .email-input {
+      flex: 1;
+      min-width: 0;
+      padding: 13px 16px;
+      border-radius: 999px;
+      background: var(--bg-base);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .email-input:focus {
+      border-color: var(--accent-coral);
+    }
+
+    .form-feedback {
+      min-height: 22px;
+      font-size: 0.84rem;
+      font-family: var(--font-mono);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .form-feedback.success { color: var(--accent-green); }
+    .form-feedback.error { color: var(--accent-coral); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 36px 0;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+      transition: color 0.18s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .calc-grid,
+      .updates-card {
+        grid-template-columns: 1fr;
+      }
+      .alloc-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .journal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      section {
+        padding: 64px 0;
+      }
+      .nav-links {
+        display: none;
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .milestones {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .alloc-grid,
+      .journal-grid {
+        grid-template-columns: 1fr;
+      }
+      .input-row {
+        flex-direction: column;
+      }
+      .updates-card {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#tracker" class="brand" aria-label="Sova Wealth Home">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="25" height="25" rx="6" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+          <path d="M7.5 18.5L12 13L15.5 16L20.5 9.5" stroke="#FF3B4E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="20.5" cy="9.5" r="2" fill="#10B981"/>
+        </svg>
+        <span>SOVA WEALTH</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#tracker" class="nav-link">Tracker</a>
+        <a href="#calculator" class="nav-link">Calculator</a>
+        <a href="#portfolio" class="nav-link">Portfolio</a>
+        <a href="#updates" class="nav-link">Updates</a>
+        <a href="#updates" class="nav-cta">Follow @SovaWealth</a>
+      </nav>
+
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu" aria-expanded="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M3 5H17M3 10H17M3 15H17" stroke="#F4F5F7" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#tracker" class="mobile-link">Tracker</a>
+      <a href="#calculator" class="mobile-link">Calculator</a>
+      <a href="#portfolio" class="mobile-link">Portfolio</a>
+      <a href="#updates" class="mobile-link">Updates</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Live Tracker -->
+    <section id="tracker" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">
+            <span class="live-pulse"></span>
+            <span>@Shufflence &bull; @SovaWealth &bull; Public Ledger</span>
+          </div>
+          <h1 class="hero-title">
+            Documenting the Journey from <span class="highlight">$0 to $1,000,000</span> at 25.
+          </h1>
+          <p class="hero-copy">
+            No inherited capital, no opaque signals. Every dollar saved, every debt cleared, every ETF allocation and mistake logged in public on the road to seven figures.
+          </p>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn-primary">
+              <span>Run Your $1M Path</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#portfolio" class="btn-secondary">View Portfolio &amp; Logs</a>
+          </div>
+        </div>
+
+        <div class="tracker-card" aria-label="Live Net Worth Progress Tracker">
+          <div class="tracker-top">
+            <div>
+              <div class="tracker-label">Verified Net Worth</div>
+              <div class="tracker-value" id="heroNetWorth">$0</div>
+            </div>
+            <div class="tracker-delta" id="heroDelta">+14.8% YTD</div>
+          </div>
+
+          <div class="progress-wrapper">
+            <div class="progress-meta">
+              <span>$0 Base</span>
+              <span id="progressPctText">0.00% of $1,000,000</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="heroProgressFill"></div>
+            </div>
+
+            <div class="milestones" id="milestonesGrid">
+              <div class="milestone reached"><span>$10K</span></div>
+              <div class="milestone reached"><span>$50K</span></div>
+              <div class="milestone next"><span>$100K</span></div>
+              <div class="milestone"><span>$250K</span></div>
+              <div class="milestone"><span>$500K</span></div>
+              <div class="milestone"><span>$1M</span></div>
+            </div>
+          </div>
+
+          <div class="tracker-stats">
+            <div>
+              <div class="mini-stat-label">Debt Remaining</div>
+              <div class="mini-stat-val" style="color: var(--accent-green);">$0</div>
+            </div>
+            <div>
+              <div class="mini-stat-label">Monthly Savings</div>
+              <div class="mini-stat-val">$3,400</div>
+            </div>
+            <div>
+              <div class="mini-stat-label">Target Age</div>
+              <div class="mini-stat-val">25 &rarr; 31</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Calculator -->
+    <section id="calculator" class="calc-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Interactive Compounding Engine</div>
+          <h2 class="section-title">Debt-Free &amp; $1M Path Calculator</h2>
+          <p class="section-subtitle">
+            Dial in your monthly savings rate, remaining high-interest debt, and expected annual return to model exact payoff timelines and your compounding curve to $1,000,000.
+          </p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card">
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="savingsSlider">Monthly Savings / Contribution</label>
+                <span class="slider-val" id="savingsVal">$2,500 / mo</span>
+              </div>
+              <input type="range" id="savingsSlider" min="300" max="10000" step="100" value="2500" />
+              <div class="slider-bounds"><span>$300</span><span>$10,000</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="debtSlider">Current Debt Balance (at 7% APR)</label>
+                <span class="slider-val" id="debtVal">$12,000</span>
+              </div>
+              <input type="range" id="debtSlider" min="0" max="80000" step="1000" value="12000" />
+              <div class="slider-bounds"><span>$0</span><span>$80,000</span></div>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-header">
+                <label class="slider-label" for="returnSlider">Expected Annual Return</label>
+                <span class="slider-val" id="returnVal">9.0%</span>
+              </div>
+              <input type="range" id="returnSlider" min="4" max="15" step="0.5" value="9" />
+              <div class="slider-bounds"><span>4.0%</span><span>15.0%</span></div>
+            </div>
+
+            <div class="calc-kpis">
+              <div class="kpi-box">
+                <div class="kpi-label">Time to Debt-Free</div>
+                <div class="kpi-num coral" id="debtMonthsOut">5 mo</div>
+                <div class="kpi-sub" id="debtSubOut">100% surplus directed to payoff</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">Years to $1,000,000</div>
+                <div class="kpi-num green" id="yearsToMillionOut">15.4 yrs</div>
+                <div class="kpi-sub" id="millionSubOut">Includes debt clearance phase</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card chart-card">
+            <div class="chart-head">
+              <div class="chart-title">Projected Net Worth Trajectory</div>
+              <div class="chart-legend">
+                <span class="legend-item"><span class="legend-dot" style="background: var(--accent-green);"></span> Net Worth</span>
+                <span class="legend-item"><span class="legend-dot" style="background: var(--accent-coral);"></span> $1M Target</span>
+              </div>
+            </div>
+
+            <div class="svg-chart-wrap">
+              <svg id="projectionChart" viewBox="0 0 600 280" preserveAspectRatio="none" role="img" aria-label="Projected Net Worth Growth Chart"></svg>
+            </div>
+
+            <div class="chart-footer-note" id="chartFooterNote">
+              Compounded monthly after clearing debt. Zero starting principal assumed.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio & Journal -->
+    <section id="portfolio" class="portfolio-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Capital Allocation &amp; Field Notes</div>
+          <h2 class="section-title">Portfolio &amp; Transparent Journal</h2>
+          <p class="section-subtitle">
+            Core index compounding paired with liquid yield and selective high-conviction growth—verified publicly on Blossom Social.
+          </p>
+        </div>
+
+        <div class="alloc-grid">
+          <div class="alloc-card">
+            <div>
+              <div class="alloc-top">
+                <span class="alloc-tag">Core Compounder</span>
+                <span class="alloc-pct">65%</span>
+              </div>
+              <h3 class="alloc-name">Index ETFs</h3>
+              <p class="alloc-desc">Low-cost broad market exposure (VTI / VOO / QQQM) auto-invested every Friday regardless of headlines.</p>
+            </div>
+            <div class="alloc-bar"><div class="alloc-bar-fill" style="width: 65%;"></div></div>
+          </div>
+
+          <div class="alloc-card">
+            <div>
+              <div class="alloc-top">
+                <span class="alloc-tag">Dry Powder</span>
+                <span class="alloc-pct">15%</span>
+              </div>
+              <h3 class="alloc-name">Cash / Yield</h3>
+              <p class="alloc-desc">6-month emergency runway + T-bill money market yield keeping optionality high during drawdowns.</p>
+            </div>
+            <div class="alloc-bar"><div class="alloc-bar-fill" style="width: 15%;"></div></div>
+          </div>
+
+          <div class="alloc-card">
+            <div>
+              <div class="alloc-top">
+                <span class="alloc-tag">Asymmetric Upside</span>
+                <span class="alloc-pct">20%</span>
+              </div>
+              <h3 class="alloc-name">High-Conviction Growth</h3>
+              <p class="alloc-desc">Concentrated positions in durable software, AI infrastructure, and cash-generative compounders.</p>
+            </div>
+            <div class="alloc-bar"><div class="alloc-bar-fill" style="width: 20%; background: var(--accent-coral);"></div></div>
+          </div>
+
+          <div class="alloc-card blossom-card">
+            <div>
+              <div class="alloc-top">
+                <span class="alloc-tag" style="color: var(--accent-coral); background: var(--accent-coral-dim);">Blossom Social</span>
+                <span class="alloc-pct" style="font-size: 0.9rem; color: var(--text-primary);">Live Feed</span>
+              </div>
+              <h3 class="alloc-name">Verified Trades</h3>
+              <div class="blossom-feed">
+                <div class="blossom-item"><span class="blossom-ticker">VOO</span><span class="blossom-action">+$850 Auto-Buy</span></div>
+                <div class="blossom-item"><span class="blossom-ticker">QQQM</span><span class="blossom-action">+$400 Rebalance</span></div>
+                <div class="blossom-item"><span class="blossom-ticker">SGOV</span><span class="blossom-action">4.85% Yield Paid</span></div>
+              </div>
+            </div>
+            <a href="https://blossomsocial.com" target="_blank" rel="noopener noreferrer" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent-coral);">View @SovaWealth on Blossom &rarr;</a>
+          </div>
+        </div>
+
+        <div class="journal-header">
+          <h3 class="journal-title">Journey Logbook</h3>
+          <div class="filter-pills" role="tablist" aria-label="Filter journal entries">
+            <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All Entries</button>
+            <button class="filter-btn" data-filter="win" role="tab" aria-selected="false">Wins</button>
+            <button class="filter-btn" data-filter="lesson" role="tab" aria-selected="false">Lessons</button>
+            <button class="filter-btn" data-filter="setback" role="tab" aria-selected="false">Setbacks</button>
+          </div>
+        </div>
+
+        <div class="journal-grid" id="journalGrid">
+          <article class="entry-card" data-category="win">
+            <div class="entry-meta">
+              <span class="entry-badge badge-win">Win</span>
+              <span class="entry-date">Nov 2026</span>
+            </div>
+            <h4 class="entry-title">Crossed $64K Net Worth &amp; Zero Consumer Debt</h4>
+            <p class="entry-body">Automated 55% of take-home pay after clearing the final auto note. Every paycheck now compounds forward instead of servicing past consumption.</p>
+            <div class="entry-impact">Impact: +$3,400/mo free cashflow</div>
+          </article>
+
+          <article class="entry-card" data-category="lesson">
+            <div class="entry-meta">
+              <span class="entry-badge badge-lesson">Lesson</span>
+              <span class="entry-date">Oct 2026</span>
+            </div>
+            <h4 class="entry-title">Boring Automation Beats Daily Chart Watching</h4>
+            <p class="entry-body">Stopped trying to time 3% pullbacks in QQQM. Moving to scheduled Friday buys added +11 hours a week back into side-income execution.</p>
+            <div class="entry-impact">Rule: Automate core, cap discretionary</div>
+          </article>
+
+          <article class="entry-card" data-category="setback">
+            <div class="entry-meta">
+              <span class="entry-badge badge-setback">Setback</span>
+              <span class="entry-date">Aug 2026</span>
+            </div>
+            <h4 class="entry-title">Over-sized Single-Name Earnings Swing (-$2,150)</h4>
+            <p class="entry-body">Let a single-stock position drift above 12% of total portfolio before earnings. Took the hit, logged it publicly, and enforced a hard 8% cap.</p>
+            <div class="entry-impact">Drawdown: -$2,150 &bull; Cap enforced</div>
+          </article>
+
+          <article class="entry-card" data-category="win">
+            <div class="entry-meta">
+              <span class="entry-badge badge-win">Win</span>
+              <span class="entry-date">Jul 2026</span>
+            </div>
+            <h4 class="entry-title">6-Month Cash Runway Fully Funded in SGOV</h4>
+            <p class="entry-body">Built a dedicated liquid buffer earning T-bill yield so market volatility never forces selling equities at the bottom.</p>
+            <div class="entry-impact">Buffer: $18,000 @ 4.85% APY</div>
+          </article>
+
+          <article class="entry-card" data-category="lesson">
+            <div class="entry-meta">
+              <span class="entry-badge badge-lesson">Lesson</span>
+              <span class="entry-date">May 2026</span>
+            </div>
+            <h4 class="entry-title">Savings Rate Dominates Return Rate Below $100K</h4>
+            <p class="entry-body">At $40K invested, an extra $500/mo saved moves the needle more than squeezing an extra 2% alpha. Focus stayed on income and margin.</p>
+            <div class="entry-impact">Savings Rate: 55% of net income</div>
+          </article>
+
+          <article class="entry-card" data-category="setback">
+            <div class="entry-meta">
+              <span class="entry-badge badge-setback">Setback</span>
+              <span class="entry-date">Mar 2026</span>
+            </div>
+            <h4 class="entry-title">Unexpected Tax Bill &amp; Emergency Car Repair</h4>
+            <p class="entry-body">Got hit with $3,800 in combined unbudgeted expenses. Slowed ETF contributions for 6 weeks without touching invested principal.</p>
+            <div class="entry-impact">Recovery: 45 days back on track</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Community & Updates -->
+    <section id="updates">
+      <div class="container">
+        <div class="updates-card">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Monthly Ledger Dispatch</div>
+            <h2 class="section-title" style="margin-bottom: 12px;">Follow the $1M Build in Real Time</h2>
+            <p class="section-subtitle">
+              One concise monthly breakdown: exact net worth delta, portfolio buys, mistakes made, and tools used. Zero spam, zero paid courses.
+            </p>
+          </div>
+
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <div class="input-row">
+              <input
+                type="email"
+                id="newsletterEmail"
+                class="email-input"
+                placeholder="you@domain.com"
+                aria-label="Email address"
+                required
+              />
+              <button type="submit" class="btn-primary">Join Ledger</button>
+            </div>
+            <div class="form-feedback" id="formFeedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: var(--text-primary);">SOVA WEALTH</strong> &bull; Documenting $0 to $1,000,000 at 25. Not financial advice.
+      </div>
+      <div class="footer-links">
+        <a href="https://x.com/Shufflence" target="_blank" rel="noopener noreferrer">@Shufflence</a>
+        <a href="https://x.com/SovaWealth" target="_blank" rel="noopener noreferrer">@SovaWealth</a>
+        <a href="https://blossomsocial.com" target="_blank" rel="noopener noreferrer">Blossom Social</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // Mobile Navigation Toggle
+      const mobileToggle = document.getElementById('mobileToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      if (mobileToggle && mobileMenu) {
+        mobileToggle.addEventListener('click', function () {
+          const isOpen = mobileMenu.classList.toggle('open');
+          mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+
+        mobileLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.remove('open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Hero Animated Net Worth Counter & Progress Bar
+      const currentNetWorth = 64250;
+      const targetNetWorth = 1000000;
+      const heroNetWorthEl = document.getElementById('heroNetWorth');
+      const heroProgressFill = document.getElementById('heroProgressFill');
+      const progressPctText = document.getElementById('progressPctText');
+
+      function animateHeroTracker() {
+        const duration = 1200;
+        const startTime = performance.now();
+        const targetPct = (currentNetWorth / targetNetWorth) * 100;
+
+        if (heroProgressFill) {
+          requestAnimationFrame(function () {
+            heroProgressFill.style.width = Math.max(targetPct, 1.5).toFixed(2) + '%';
+          });
+        }
+
+        function tick(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const val = Math.round(eased * currentNetWorth);
+
+          if (heroNetWorthEl) {
+            heroNetWorthEl.textContent = '$' + val.toLocaleString('en-US');
+          }
+          if (progressPctText) {
+            const pct = (eased * targetPct).toFixed(2);
+            progressPctText.textContent = pct + '% of $1,000,000';
+          }
+
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      animateHeroTracker();
+
+      // Debt-Free & $1M Path Calculator
+      const savingsSlider = document.getElementById('savingsSlider');
+      const debtSlider = document.getElementById('debtSlider');
+      const returnSlider = document.getElementById('returnSlider');
+
+      const savingsVal = document.getElementById('savingsVal');
+      const debtVal = document.getElementById('debtVal');
+      const returnVal = document.getElementById('returnVal');
+
+      const debtMonthsOut = document.getElementById('debtMonthsOut');
+      const debtSubOut = document.getElementById('debtSubOut');
+      const yearsToMillionOut = document.getElementById('yearsToMillionOut');
+      const millionSubOut = document.getElementById('millionSubOut');
+      const chartSvg = document.getElementById('projectionChart');
+      const chartFooterNote = document.getElementById('chartFooterNote');
+
+      function formatCurrencyShort(n) {
+        if (n >= 1000000) return '$' + (n / 1000000).toFixed(2) + 'M';
+        if (n >= 1000) return '$' + Math.round(n / 1000) + 'K';
+        return '$' + Math.round(n);
+      }
+
+      function calculatePath() {
+        const monthlySavings = Number(savingsSlider.value);
+        const initialDebt = Number(debtSlider.value);
+        const annualReturn = Number(returnSlider.value) / 100;
+
+        savingsVal.textContent = '$' + monthlySavings.toLocaleString('en-US') + ' / mo';
+        debtVal.textContent = '$' + initialDebt.toLocaleString('en-US');
+        returnVal.textContent = (annualReturn * 100).toFixed(1) + '%';
+
+        const debtAprMonthly = 0.07 / 12;
+        const investMonthlyRate = Math.pow(1 + annualReturn, 1 / 12) - 1;
+
+        let debt = initialDebt;
+        let netWorth = -initialDebt;
+        let debtFreeMonths = 0;
+        let monthsToMillion = null;
+        const maxMonths = 600; // 50 years cap
+        const series = [{ month: 0, netWorth: netWorth }];
+
+        for (let m = 1; m <= maxMonths; m++) {
+          if (debt > 0) {
+            debt = debt * (1 + debtAprMonthly) - monthlySavings;
+            if (debt <= 0) {
+              const leftover = Math.abs(debt);
+              debt = 0;
+              debtFreeMonths = m;
+              netWorth = leftover;
+            } else {
+              netWorth = -debt;
+            }
+          } else {
+            netWorth = netWorth * (1 + investMonthlyRate) + monthlySavings;
+          }
+
+          series.push({ month: m, netWorth: netWorth });
+
+          if (monthsToMillion === null && netWorth >= 1000000) {
+            monthsToMillion = m;
+            break;
+          }
+        }
+
+        if (initialDebt === 0) {
+          debtMonthsOut.textContent = '0 mo';
+          debtSubOut.textContent = 'Already debt-free — investing day 1';
+        } else if (debtFreeMonths > 0) {
+          debtMonthsOut.textContent = debtFreeMonths + ' mo';
+          debtSubOut.textContent = (debtFreeMonths / 12).toFixed(1) + ' yrs to clear $' + initialDebt.toLocaleString('en-US');
+        } else {
+          debtMonthsOut.textContent = '50+ yrs';
+          debtSubOut.textContent = 'Increase monthly surplus to clear debt';
+        }
+
+        if (monthsToMillion !== null) {
+          const yrs = (monthsToMillion / 12).toFixed(1);
+          yearsToMillionOut.textContent = yrs + ' yrs';
+          millionSubOut.textContent = monthsToMillion + ' total months to $1,000,000';
+          chartFooterNote.textContent =
+            'Projected $1,000,000 reached in ' + yrs + ' years (' + monthsToMillion + ' months) at ' + (annualReturn * 100).toFixed(1) + '% annual return.';
+        } else {
+          yearsToMillionOut.textContent = '50+ yrs';
+          millionSubOut.textContent = 'Increase savings or return rate';
+          chartFooterNote.textContent = 'Showing 50-year projection ceiling.';
+        }
+
+        renderChart(series, monthsToMillion || maxMonths);
+      }
+
+      function renderChart(series, totalMonths) {
+        const W = 600;
+        const H = 280;
+        const padL = 54;
+        const padR = 18;
+        const padT = 20;
+        const padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+
+        const minVal = Math.min(0, series[0].netWorth);
+        const maxVal = Math.max(1000000, series[series.length - 1].netWorth);
+        const rangeY = maxVal - minVal || 1;
+
+        function xPos(month) {
+          return padL + (month / Math.max(totalMonths, 1)) * plotW;
+        }
+
+        function yPos(val) {
+          return padT + plotH - ((val - minVal) / rangeY) * plotH;
+        }
+
+        // Build path
+        const step = Math.max(1, Math.floor(series.length / 90));
+        const sampled = [];
+        for (let i = 0; i < series.length; i += step) {
+          sampled.push(series[i]);
+        }
+        if (sampled[sampled.length - 1] !== series[series.length - 1]) {
+          sampled.push(series[series.length - 1]);
+        }
+
+        const linePoints = sampled.map(function (pt, idx) {
+          return (idx === 0 ? 'M ' : 'L ') + xPos(pt.month).toFixed(1) + ' ' + yPos(pt.netWorth).toFixed(1);
+        }).join(' ');
+
+        const zeroY = yPos(0).toFixed(1);
+        const areaPath =
+          linePoints +
+          ' L ' + xPos(sampled[sampled.length - 1].month).toFixed(1) + ' ' + zeroY +
+          ' L ' + xPos(sampled[0].month).toFixed(1) + ' ' + zeroY + ' Z';
+
+        const millionY = yPos(1000000).toFixed(1);
+        const totalYears = Math.ceil(totalMonths / 12);
+
+        // Grid lines
+        const yTicks = [0, 250000, 500000, 750000, 1000000];
+        let gridHtml = '';
+        yTicks.forEach(function (tick) {
+          const ty = yPos(tick).toFixed(1);
+          gridHtml +=
+            '<line x1="' + padL + '" y1="' + ty + '" x2="' + (W - padR) + '" y2="' + ty + '" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>' +
+            '<text x="' + (padL - 8) + '" y="' + (Number(ty) + 3) + '" text-anchor="end" fill="#6B7280" font-size="10" font-family="JetBrains Mono, monospace">' +
+            formatCurrencyShort(tick) +
+            '</text>';
+        });
+
+        // X-axis labels
+        const xTicks = [0, 0.25, 0.5, 0.75, 1];
+        let xLabelsHtml = '';
+        xTicks.forEach(function (frac) {
+          const yr = Math.round(totalYears * frac);
+          const tx = (padL + frac * plotW).toFixed(1);
+          xLabelsHtml +=
+            '<text x="' + tx + '" y="' + (H - 10) + '" text-anchor="middle" fill="#6B7280" font-size="10" font-family="JetBrains Mono, monospace">' +
+            'Yr ' + yr +
+            '</text>';
+        });
+
+        const endPt = sampled[sampled.length - 1];
+        const endX = xPos(endPt.month).toFixed(1);
+        const endY = yPos(endPt.netWorth).toFixed(1);
+
+        chartSvg.innerHTML =
+          '<defs>' +
+            '<linearGradient id="nwGrad" x1="0" y1="0" x2="0" y2="1">' +
+              '<stop offset="0%" stop-color="#10B981" stop-opacity="0.32"/>' +
+              '<stop offset="100%" stop-color="#10B981" stop-opacity="0.0"/>' +
+            '</linearGradient>' +
+          '</defs>' +
+          gridHtml +
+          '<line x1="' + padL + '" y1="' + millionY + '" x2="' + (W - padR) + '" y2="' + millionY + '" stroke="#FF3B4E" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>' +
+          '<path d="' + areaPath + '" fill="url(#nwGrad)"/>' +
+          '<path d="' + linePoints + '" fill="none" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<circle cx="' + endX + '" cy="' + endY + '" r="4.5" fill="#10B981" stroke="#07080B" stroke-width="2"/>' +
+          xLabelsHtml;
+      }
+
+      [savingsSlider, debtSlider, returnSlider].forEach(function (slider) {
+        slider.addEventListener('input', calculatePath);
+      });
+      calculatePath();
+
+      // Journal Entry Filter
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const entryCards = document.querySelectorAll('.entry-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const filter = btn.getAttribute('data-filter');
+
+          filterBtns.forEach(function (b) {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          btn.classList.add('active');
+          btn.setAttribute('aria-selected', 'true');
+
+          entryCards.forEach(function (card) {
+            const cat = card.getAttribute('data-category');
+            if (filter === 'all' || cat === filter) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      // Newsletter Form Interaction
+      const newsletterForm = document.getElementById('newsletterForm');
+      const newsletterEmail = document.getElementById('newsletterEmail');
+      const formFeedback = document.getElementById('formFeedback');
+
+      if (newsletterForm) {
+        newsletterForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          const email = newsletterEmail.value.trim();
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          formFeedback.className = 'form-feedback';
+
+          if (!emailRegex.test(email)) {
+            formFeedback.classList.add('error');
+            formFeedback.textContent = 'Please enter a valid email address.';
+            newsletterEmail.focus();
+            return;
+          }
+
+          formFeedback.classList.add('success');
+          formFeedback.textContent = 'Subscribed (' + email + '). Next monthly ledger arrives on the 1st.';
+          newsletterEmail.value = '';
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
